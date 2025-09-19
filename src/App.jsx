@@ -1,21 +1,36 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { useState, useEffect } from 'react'
+
 import './App.css'
 
-function App() {
-  const [task, setTask] = useState("No tasks yet")
+ function createTask(){
+     if (!taskName.trim()) return; 
+      setTask([...task, { name: task, status: false }]);
+      setTaskName(""); 
 
-  return (
+  const [task, setTask] = useState("No tasks yet - add one above!")
+  const [taskName, setTaskName] = useState("");
+
+  useEffect(() => {
+    setTask() ;
+    }, [task]);
+
+  // setTask(`${task.title}`)
+    return (
     <>
     <h1>ToDo List</h1>
       <input type="text" placeholder='What needs to be done?' />
-      <button onClick={setTask}>Add</button>
+      <button onChange={createTask}>Add</button>
 
-      <p>No tasks yet - add one above!</p>
-      
+    <p>{task}</p>
+    <button onClick={deleteTask}>x</button>
+  
     </>
   )
 }
 
-export default App
+function deleteTask() {
+
+}
+    
+  
+export default createTask
